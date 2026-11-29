@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>keywordlengthbands | OneGTMLab</title>
+<meta name="description" content="Elixir library and Mix task: splits a keyword list into head, body and long-tail bands by word count with keyword share and search volume share per band.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1>keyword_length_bands</h1>
+<p>Elixir library and Mix task. Give it a CSV of keywords (with an optional search volume column) and it splits them into head, body and long-tail bands by word count, then shows per band the number of keywords, their share, the total volume and its share, the average word count and the top 3 keywords by volume.</p>
+<p>Words are the whitespace-separated tokens of the trimmed keyword. Bands: head is fewer than <code class="notranslate">--body-from</code> words (default 2, so 1 word), body is from <code class="notranslate">--body-from</code> up to one less than <code class="notranslate">--long-from</code> (default 4, so 2 to 3 words), long tail is <code class="notranslate">--long-from</code> words or more. Both limits are set by you, not rules; they must satisfy 2 &lt;= body-from &lt; long-from. Keywords that repeat (ignoring case and extra spaces) are counted once, the first row wins including its volume, and the removed ones are reported. Shares and averages are rounded half up to one decimal. If the volume column is absent only counts are shown. A missing file, a missing keyword column, an empty keyword or a volume that is not a non-negative whole number stops the run with an error and a non-zero exit.</p>
+<p>Part of the <a href="https://www.onegtmlab.dev">OneGTMLab</a> free GTM tools. Background on the idea: <a href="https://www.onegtmlab.dev/glossary/long-tail-keywords">long-tail keywords</a>.</p>
+<h2>Install</h2>
+<pre class="notranslate"><code class="notranslate">{:keyword_length_bands, "~&gt; 1.0"}   # in mix.exs deps
+</code></pre>
+<h2>Use</h2>
+<p>CSV columns: keyword, optional volume. Options: --body-from 2, --long-from 4.</p>
+<pre class="notranslate"><code class="notranslate">$ mix keyword_length_bands sample.csv
+keywords: 12
+duplicates removed: 1 (crm audit)
+
+band       words  keywords  share %  volume  volume %  avg words
+head       1             2     16.7   15000      70.6        1.0
+body       2-3           5     41.7    5420      25.5        2.4
+long tail  4+            5     41.7     820       3.9        6.2
+
+top 3 by volume
+head       crm (9000), email (6000)
+body       crm software (2400), lead scoring (1800), lead scoring model (720)
+long tail  free crm software for small business (320), best crm for small teams (260), what is a lead scoring model (110)
+</code></pre>
+<h2>Test</h2>
+<pre class="notranslate"><code class="notranslate">mix test
+</code></pre>
+<p>Offline, no network calls, no dependencies beyond the language runtime. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/keyword_length_bands">github.com/jaizendra-netizen/keyword_length_bands</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

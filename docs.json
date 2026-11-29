@@ -1,0 +1,10 @@
+{
+  "name": "keywordlengthbands",
+  "description": "Elixir library and Mix task: splits a keyword list into head, body and long-tail bands by word count with keyword share and search volume share per band.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
